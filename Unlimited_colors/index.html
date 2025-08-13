@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: darkkhaki;
+        }
+        #start, #stop {
+            padding: 10px 20px;
+            font-size: 20px;
+            border-radius: 5px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1> Start Shoul change the background-color every second</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+
+<script>
+    // Generate a random color
+
+    const randomColor = function() {
+        const hex = "0123456789ABCDEF";     //hex value 0 se start hoke 9 tak jaati hai fir ABCDEF tak jaati hai
+        let color = "#";                    //color ki value # se start hoti hai
+
+        for (let i = 0; i < 6; i++) {
+            color += hex[Math.floor(Math.random() * 16)]; //Math.random() 0 se 1 ke beech random number deta hai, isko 16 se multiply karke 0 se 15 ke beech number milta hai
+        }
+        return color;                       //color return hota hai
+    };
+        let intervalId;    // global scope me rakh rhe h so that we can use it in multiple times
+
+    const startButton = function(){
+        if (!intervalId) {
+        intervalId = setInterval(changeBgColor, 1000);
+        }
+        
+        function changeBgColor(){
+            document.body.style.backgroundColor = randomColor();
+        }
+    };
+
+    const stopButton = function(){
+        clearInterval(intervalId)
+        intervalId=m = null;
+    };
+
+
+    document.querySelector('#start').addEventListener('click', startButton)
+
+    document.querySelector('#stop').addEventListener('click', stopButton)
+
+</script>
+
+</html>

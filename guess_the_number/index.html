@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gues the Number</title>
+
+    <style>
+        body {
+            background-color: rgb(119, 147, 249);
+            justify-items: center;
+            align-items: center;
+            font-size: 24px;
+        }
+
+        #guess {
+            font-size: 40px;
+            margin-left: 50px;
+            font-weight: 600;
+        }
+
+        .guessField {
+            padding: 10px;
+            border-radius: 10px;
+            margin-left: 100px;
+            margin-top: 10px;
+        }
+
+        #sub {
+            margin-top: 20px;
+            margin-left: 125px;
+            font-size: 18px;
+            border-radius: 10px;
+        }
+
+        .resultParas {
+            margin-left: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <h1>Number Guessing Game</h1>
+        <p>Try and guess a random number between 1 and 100</p>
+        <p>you have 10 attempts to guess the right number</p>
+        <br />
+
+        <form class="form">
+            <label for="guessField" id="guess">Guess a Number</label><br />
+            <input type="text" id="guessField" class="guessField" /><br />
+            <input type="submit" id="sub" value="submit guess" class="guessSumbmit" />
+        </form>
+
+        <div class="resultParas">
+            <p>Previous Guess: <span class="guesses"></span></p>
+            <p>Guessed Remaining: <span class="lastResult"></span>10</p>
+            <p class="loworHi"></p>
+        </div>
+    </div>
+
+    <script>
+        let randomNumber = parseInt(Math.random() * 100 + 1); // agar id lete h to vaha hm # us krte h or class h to dot use krte hai
+
+        const submit = document.querySelector("#sub");
+        const userInput = document.querySelector("#guessField");
+        const guessSlot = document.querySelector(".guesses");
+        const remianing = document.querySelector(".lastResult");
+        const loworHi = document.querySelector(".loworHi");
+        const startOver = document.querySelector(".resultParas");
+
+        const p = document.createElement("p");
+
+        let PrevGuess = [];
+        let numGuess = 1;
+
+        let playgame = true;
+
+        if (playgame) {
+            submit.addEventListener("click", function(e) {
+                e.preventDefault(); // ye sidha ser pe chala jata h to usko pehle rokne ke liye we use preventDefault
+                const guess = parseInt(userInput.value);
+                validateGuess(guess);
+            });
+        }
+
+        function validateGuess(guess) {
+            //ye sirf validate krega ki value 1 se 100 ke bich h ki nhi
+            if (isNaN(guess)) {
+                alert("Please enter a valid number");
+            } else if (guess < 1) {
+                alert("Please enter a number more than 1");
+            } else if (guess > 100) {
+                alert("Please enter a number less than 100");
+            } else {
+                PrevGuess.push(guess);
+                if (numGuess === 11) {
+                    displayGuess(guess);
+                    displayMessage(`Game over. Random number was ${randomNumber}`);
+                    endGame();
+                } else {
+                    displayGuess(guess);
+                    checkGuess(guess);
+                }
+            }
+        }
+
+        function checkGuess(guess) {
+            if (guess === randomNumber) {
+                displayMessage(`You guessed it right`);
+                endGame();
+            } else if (guess < randomNumber) {
+                displayMessage(`Number is Too low`);
+            } else if (guess > randomNumber) {
+                displayMessage(`Number is Too high`);
+            }
+        }
+
+        function displayGuess(guess) {
+            userInput.value = "";
+            guessSlot.innerHTML += `${guess},  `;
+            numGuess++;
+            remianing.innerHTML = `${11 - numGuess}`;
+        }
+
+        function displayMessage(message) {
+            loworHi.innerHTML = `<h2>${message}</h2>`;
+        }
+
+        function endGame() {
+            userInput.value = "";
+            userInput.setAttribute("disabled", "");
+            p.classList.add("button");
+            p.innerHTML = `<h2 id='newGame'>start New Game</h2>`;
+            startOver.appendChild(p);
+            playgame = false;
+            newGame();
+        }
+
+        function newGame() {
+            const newGameButton = document.querySelector('#newGame');
+            newGameButton.addEventListener('click', function (e) {
+                randomNumber = parseInt(Math.random() * 100 + 1);
+                PrevGuess = [];
+                numGuess = 1;
+                guessSlot.innerHTML = '';
+                remianing.innerHTML = `${11 - numGuess}`;
+                userInput.removeAttribute('disabled');
+                startOver.removeChild(p);
+
+                playgame = true;
+            });
+        }
+    </script>
+</body>
+
+</html>

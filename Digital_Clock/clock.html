@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Clock</title>
+    <style>
+      body {
+        background-color: rgb(217, 180, 132);
+      }
+      #center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+      }
+      #time {
+        font-size: 44px;
+        color: rgb(8, 58, 255);
+      }
+      #clock {
+        font-size: 40px;
+        background-color: rgb(137, 106, 242);
+        padding: 20px 50px;
+        margin-top: 10px;
+        border: solid 2px;
+        border-radius: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="center">
+      <div id="time">Your Local Time</div>
+      <div id="clock"></div>
+    </div>
+  </body>
+  <script>
+    const clock = document.getElementById("clock");
+
+    setInterval(function () {
+      let date = new Date();
+      clock.innerHTML = date.toLocaleTimeString();
+      clock.innerHTML += `<br>   ${date.toLocaleDateString()}`;
+    }, 1000);
+  </script>
+</html>

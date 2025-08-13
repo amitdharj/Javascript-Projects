@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        justify-content: space-between;
+        align-items: center;
+        display: flex;
+        height: 100vh;
+        padding: 45px;
+      }
+      button {
+        height: 100px;
+        width: 100px;
+        border-radius: 10px;
+        border: solid 2px;
+        border-color: white;
+      }
+      #blue {
+        background-color: blue;
+      }
+      #orange {
+        background-color: orangered;
+      }
+      #grey {
+        background-color: gray;
+      }
+      #yellow {
+        background-color: yellow;
+      }
+    </style>
+  </head>
+
+  <body>
+    <button id="blue"></button>
+    <button id="orange"></button>
+    <button id="grey"></button>
+    <button id="yellow"></button>
+  </body>
+
+  <script>
+    const button = document.querySelectorAll("button");
+    // console.log(button);
+    const body = document.querySelector("body");
+
+    button.forEach(function (button) {
+      console.log(button);
+      button.addEventListener("click", function (event) {
+        console.log(event);
+        console.log(event.target);
+
+        if (event.target.id === "blue") {
+          body.style.backgroundColor = event.target.id;
+        }
+        if (event.target.id === "orange") {
+          body.style.backgroundColor = event.target.id;
+        }
+        if (event.target.id === "grey") {
+          body.style.backgroundColor = event.target.id;
+        }
+        if (event.target.id === "yellow") {
+          body.style.backgroundColor = event.target.id;
+        }
+      });
+    });
+  </script>
+</html>
